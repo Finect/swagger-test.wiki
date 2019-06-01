@@ -144,7 +144,7 @@ You can pass values in request using const or variables. `Params[].name` and `Pa
               value: 'aaaaaa'
 ```
 #### In Body 
-`name` is optional, because you can define only one parameter in body 😊
+`params[].name` is optional, because you can define only one parameter in body 😊
 
 ```
 /pet:
