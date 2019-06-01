@@ -1,4 +1,7 @@
-## All test passed in your Swagger 2.0 API definition
+## Test checked on your Swagger 2.0 API definition
+
+Run tests:
+> driven-swagger-test ./swagger.yaml
  
 ### Test on GET methods 
 ```
