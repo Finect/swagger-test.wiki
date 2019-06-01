@@ -1,39 +1,37 @@
-## Why definition test?
-Becouse API-First definition, is better with test
-
+## All test passed in your Swagger 2.0 API definition
+ 
+### Test on GET methods 
 ```
-Testing endpoints definition
-→ post: /pet
-√  Should be contain (400) response.
+√  Should be contain (200,202,206) response.
+√  Should be contain consumes (accept) definition.
+```
+
+### Test on POST methods 
+```
 √  Should be contain (200,201,202,204,206) response.
-√  Should be contain produces (content-type) definition.
-√  Security definition, should be contain (401) response.
-→ get: /pet/findByStatus
-√  Should be contain (200,202,206) response.
-√  Parameters required in PATH or QUERY, should be contain not found (404) response.
-√  Parameter distint of type string, in PATH or QUERY, should be contain bad request (400) response.
-√  Parameters required in QUERY, maybe should be change to 'in: path' definition.
-√  Enum parameters in PATH or QUERY, should be contain bad request (400) response.
-√  Query string parameter [status] should be lower case.
-√  Should be contain consumes (accept) definition.
-√  Security definition, should be contain (401) response.
-→ get: /pet/{petId}
-√  Should be contain (200,202,206) response.
-√  Parameters required in PATH or QUERY, should be contain not found (404) response.
-√  Parameter distint of type string, in PATH or QUERY, should be contain bad request (400) response.
-√  Should be contain consumes (accept) definition.
-√  Security definition, should be contain (401) response.
-→ put: /pet/{petId}
 √  Should be contain (400) response.
+√  Should be contain produces (content-type) definition.
+```
+### Test on PUT/PATCH methods 
+```
 √  Should be contain (200,202,204,206) response.
-√  Parameters required in PATH or QUERY, should be contain not found (404) response.
-√  Parameter distint of type string, in PATH or QUERY, should be contain bad request (400) response.
+√  Should be contain (400) response.
 √  Should be contain produces (content-type) definition.
-√  Security definition, should be contain (401) response.
-→ delete: /pet/{petId}
+```
+### Test on DELETE methods 
+```
 √  Should be contain (200,202,204) response.
-√  Parameters required in PATH or QUERY, should be contain not found (404) response.
-√  Parameter distint of type string, in PATH or QUERY, should be contain bad request (400) response.
 √  Should be contain produces (content-type) definition.
+```
+### Test on Parameters
+```
+√  Parameter distinct of type string, in PATH or QUERY, should be contain bad request (400) response.
+√  Enum parameters in PATH or QUERY, should be contain bad request (400) response.
+√  Parameters required in PATH or QUERY, should be contain not found (404) response.
+√  (Warning) Parameters required in QUERY, maybe should be change to 'in: path' definition.
+√  Query string parameter [PARAM-NAME] should be lower case.
+```
+### Test on Security definitions
+```
 √  Security definition, should be contain (401) response.
 ```
