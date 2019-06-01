@@ -36,6 +36,39 @@ Run tests:
 √  (Warning) Parameters required in QUERY, maybe should be change to 'in: path' definition.
 √  Query string parameter [PARAM-NAME] should be lower case.
 ```
+
+**Special case** `x-pm-test-ignore404`
+
+What if you define `GET /pet/findByStatus?status=pending` and not result is available?
+
+- Do you prefer return 404? (default)
+- Do you prefer return 200 and empty array? (use `x-pm-test-ignore404: true` in swagger) 
+
+```
+/pet/findByStatus:
+  get:
+    x-pm-test-ignore404: true
+    tags:
+    - "pet"
+    summary: "Finds Pets by status"
+    description: "Multiple status values can be provided with comma separated strings"
+    operationId: "findPetsByStatus"
+    consumes:
+    - "application/json"
+    parameters:
+    - name: "status"
+      in: "query"
+      description: "Status values that need to be considered for filter"
+      required: true
+      type: "array"
+      items:
+        type: "string"
+        enum:
+        - "available"
+        - "pending"
+        - "sold"
+```
+
 ### Test on Security definitions
 ```
 √  Security definition, should be contain (401) response.
