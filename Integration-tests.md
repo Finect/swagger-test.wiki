@@ -73,8 +73,8 @@ For example, if do you have the following response (200):
 ```
 
 - Test if `id` is `0` using plugin `valueCheck`
-- test if `category` is `object` using plugin `isObject` 
-- test if `tags` is `array` using plugin `isArray` 
+- test if `category` is an `object` using plugin `isObject` 
+- test if `tags` is an `array` using plugin `isArray` 
 
 ```
 responses:
