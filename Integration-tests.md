@@ -190,3 +190,30 @@ You can pass values in request using const or variables. `Params[].name` and `Pa
               "status": "available"
             }
 ```
+#### Variables using external file
+TODO
+
+### Global test
+Many times, it is recommended define an unique response object structure for all response. Imagine that you define the following object in all your responses:
+```
+{
+  "code": 200,
+  "data": ...
+}
+```
+Where `code` corresponds to the HTTP status code and `data` corresponds to the request result. Now we want to test code value in each response. Rather than write one test by response, we can define **a global test**
+```
+x-pm-test:
+  tests:
+    - raw: |
+        var body = JSON.parse(responseBody);
+        tests['Internal code response is ok'] = body.code === pm.response.code;
+      except:
+        responses:
+          - 201
+          - 401
+        methods:
+          - delete
+```
+If we want to exclude any response or method, use **except** in test. **Raw** could be any Postman test.
+ 
