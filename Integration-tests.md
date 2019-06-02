@@ -193,6 +193,9 @@ You can pass values in request using const or variables. `Params[].name` and `Pa
 #### Variables using external file
 TODO
 
+#### Save and reuse values using Postman collection variables
+TODO
+
 ### Global test
 Many times, it is recommended define an unique response object structure for all response. Imagine that you define the following object in all your responses:
 ```
