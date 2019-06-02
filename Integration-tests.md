@@ -216,4 +216,6 @@ x-pm-test:
           - delete
 ```
 If we want to exclude any response or method, use **except** in test. **Raw** could be any Postman test.
- 
+
+### Export postman collection
+TODO 
