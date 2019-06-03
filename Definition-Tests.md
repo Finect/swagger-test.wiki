@@ -5,30 +5,30 @@ Run tests:
 
 [Examples on test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
  
-### Test on GET methods 
+### Testing GET methods 
 ```
 √  Should be contain (200,202,206) response.
 √  Should be contain consumes (accept) definition.
 ```
 
-### Test on POST methods 
+### Testing POST methods 
 ```
 √  Should be contain (200,201,202,204,206) response.
 √  Should be contain (400) response.
 √  Should be contain produces (content-type) definition.
 ```
-### Test on PUT/PATCH methods 
+### Testing PUT/PATCH methods 
 ```
 √  Should be contain (200,202,204,206) response.
 √  Should be contain (400) response.
 √  Should be contain produces (content-type) definition.
 ```
-### Test on DELETE methods 
+### Testing DELETE methods 
 ```
 √  Should be contain (200,202,204) response.
 √  Should be contain produces (content-type) definition.
 ```
-### Test on Parameters
+### Testing Parameters
 ```
 √  Parameter distinct of type string, in PATH or QUERY, should be contain bad request (400) response.
 √  Enum parameters in PATH or QUERY, should be contain bad request (400) response.
@@ -39,10 +39,10 @@ Run tests:
 
 **Special case** `x-pm-test-ignore404`
 
-What would happen if you define `GET /pet/findByStatus?status=pending` and not result is available?
+What would happend if you define `GET /pet/findByStatus?status=pending` and don't have results?
 
-- Do you prefer return 404? (default)
-- Do you prefer return 200 and empty array? (use `x-pm-test-ignore404: true` in swagger) 
+- Do you prefer to return 404? (default)
+- Do you prefer to return 200 and empty the array? (use `x-pm-test-ignore404: true` in swagger) 
 
 ```
 /pet/findByStatus:
