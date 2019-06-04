@@ -69,7 +69,7 @@ What would happend if you define `GET /pet/findByStatus?status=pending` and don'
         - "sold"
 ```
 
-### Test on Security definitions
+### Testing Security definitions
 ```
 √  Security definition, should be contain (401) response.
 ```
