@@ -5,7 +5,7 @@ Run tests:
 
 [Examples on test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
  
-### Test on all responses
+### Testing any response
 - Test if content-type in response, correspond to `consumes` definition in swagger
 - Test if HTTP status code in response, correspond to `responses` definition in swagger
 ```
