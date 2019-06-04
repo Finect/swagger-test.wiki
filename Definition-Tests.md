@@ -42,7 +42,7 @@ Run tests:
 What would happend if you define `GET /pet/findByStatus?status=pending` and don't have results?
 
 - Do you prefer to return 404? (default)
-- Do you prefer to return 200 and empty the array? (use `x-pm-test-ignore404: true` in swagger) 
+- Do you prefer to return 200 and an empty array? (use `x-pm-test-ignore404: true` in swagger) 
 
 ```
 /pet/findByStatus:
