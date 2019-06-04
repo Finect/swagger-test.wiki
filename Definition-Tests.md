@@ -1,4 +1,4 @@
-## Test checked on your Swagger 2.0 API definition
+## Testing your Swagger 2.0 API definition
 
 Run tests:
 > driven-swagger-test ./swagger.yaml
