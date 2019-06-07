@@ -4,8 +4,66 @@ Run tests:
 > driven-swagger-test ./swagger.yaml
 
 [Examples on test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
+
+Vendor extension `x-pm-test` in Swagger 2.0 (These can be specified for any response, except `default`.)
+
+```
+responses:
+  200:
+    description: "successful operation"
+    schema:
+      type: "array"
+      items:
+        $ref: "#/definitions/Pet"
+    x-pm-test:
+    - params:
+      - name: status
+        in: query
+        value: '{{status}}'
+  400:
+    description: "Invalid status value"
+    x-pm-test:
+      - params:
+        - name: status
+          in: query
+          value: 'aaaaaa'
+```
+
+### `x-pm-test` object representation
+
+- x-pm-test (array, optional) - Tests array.
+    - description (string, optional) - Description used in postman endpoint name.  
+    - params (array, optional) - Define parameters values in test 
+        - name (string, required) - Param name. Required to all parameters, except body.
+        - in (string, required) - The location of the parameter. Possible values are `query`, `header`, `path`, `formData` or `body`.
+        - value (string, required) - Value to fetch in parameter
+    - plugins (array, optional) 
+        - name (string, required) - Plugin name to use
+        - params (object) - Object to define parameters to plugin
+    - raw (string, optional) - Define your custom postman test.
+        
+**YAML example**
+```
+x-pm-test:
+- description: Get pets by status
+  params:
+  - name: status
+    in: query
+    value: '{{status}}'
+  plugins:
+    - name: valueCheck
+      params:
+        item: 'id'
+        value: 0
+    - name: isArray
+      params:
+        item: 'tags'
+    - name: isObject
+      params:
+        item: 'category'
+```
  
-### Testing any response
+### Test executed for all response 
 - Test if content-type in response, correspond to `consumes` definition in swagger
 - Test if HTTP status code in response, correspond to `responses` definition in swagger
 ```
