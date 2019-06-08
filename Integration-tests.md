@@ -42,7 +42,9 @@ responses:
         - params (object) - Object to define parameters to plugin
     - raw (string, optional) - Define your custom postman test.
         
-**YAML example**
+> For cases where any explicit test are be specified, they are inferred directly from the Swagger operation's specification
+
+**YAML example (apply to any response in swagger definition)**
 ```
 x-pm-test:
 - description: Get pets by status
@@ -248,8 +250,97 @@ You can pass values in request using const or variables. `Params[].name` and `Pa
               "status": "available"
             }
 ```
-#### Variables using external file
-TODO
+#### Variables 
+Variables are symbolic names that represent the information you store in them. The information the variables represent can change, but the operations on the variable remain the same. 
+
+> $ driven-swagger-test
+
+```
+Usage: driven-swagger-test <JSON or YAML Swagger file definition> [options]
+
+Create Postman collection with test from swagger
+
+Options:
+  -v, --version              output the version number
+  -g --global [var]          Add global variables (default: [])
+  -r, --run [dataFile]       Run postman collection using newman cli.
+  -s, --save                 Save postman collection to disk
+  -t, --tokenUrl [tokenUrl]  Override token url in swagger.
+  -h, --help                 output usage information
+```
+
+You have two options to use global variables. 
+
+1- `--global` option: Array of **name** and **value** object
+
+> $ driven-swagger-test -g [{ name: 'base-url', value: 'http://localhost:10010' }]
+
+```
+Global variables. 
+──────────────────────────────────────────────────────
+base-url: http://localhost:10010
+──────────────────────────────────────────────────────
+```
+
+2- `--run` option (boolean | string): Run postman collection using external json data file
+
+Example file: **development-data.json**
+```
+{
+    "key": "k3Z00bOs6Cekt79zAyDYSf",
+    "tag": 4425,
+    "pet": 123
+}
+```
+
+> $ driven-swagger-test -g [{ name: 'base-url', value: 'http://localhost:10010' }] -r /usr/src/app/test/development-data.json
+
+```
+Using external data file: /usr/src/app/test/development-data.json
+
+Global variables. 
+──────────────────────────────────────────────────────
+      base-url: http://localhost:10010
+           key: k3Z00bOs6Cekt79zAyDYSf
+           tag: 4425
+           pet: 123
+──────────────────────────────────────────────────────
+```
+
+You can use variables in the following form in the swagger definition - {{variableName}}. The string {{variableName}} will be replaced with its current value when Postman resolves the variable.
+
+```
+/pet/{petId}:
+  get:
+    tags:
+    - "pet"
+    summary: "Find pet by ID"
+    description: "Returns a single pet"
+    operationId: "getPetById"
+    consumes:
+    - "application/json"
+    produces:
+    - "application/json"
+    parameters:
+    - name: "petId"
+      in: "path"
+      description: "ID of pet to return"
+      required: true
+      type: "integer"
+      format: "int64"
+    responses:
+      200:
+        description: "successful operation"
+        schema:
+          $ref: "#/definitions/Pet"
+        x-pm-test:
+         - params:
+            - name: petId
+              in: path
+              value: {{pet}}
+``` 
+
+All variables are saved as `collection variables`in Postman collection if `--save` option is used.
 
 #### Save and reuse values using Postman collection variables
 TODO
