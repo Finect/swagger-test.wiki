@@ -370,4 +370,9 @@ x-pm-test:
 If we want to exclude any response or method, use **except** in test. **Raw** could be any Postman test.
 
 ### Export postman collection
-TODO 
+Postman support import single swagger files, but...
+
+Go to **test** folder and import [petstore.swagger.yaml](https://github.com/Finect/swagger-test/blob/master/test/swaggers/petstore-swagger.yaml) in Postman. Now import [generated postman collection](https://github.com/Finect/swagger-test/blob/master/test/swaggers/petstore-swagger-postman.json) and look the different between both collection. 
+
+Do you need another reason? Compare `params`, `headers`, `body`, `test` and `variables` in any endpoint. 
+
