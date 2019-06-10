@@ -1,4 +1,4 @@
-## Write test directly in Swagger and run on Postman
+## Write test directly in Swagger and run in Postman
 
 Run tests:
 > driven-swagger-test ./swagger.yaml
