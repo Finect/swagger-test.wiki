@@ -104,11 +104,16 @@ paths:
 - Test if specific response property has specific value.
 - Test if specific response property is an object
 - Test if specific response property is an array
+- Test if body response is empty
+- Test if the response matches the schema
 
 ```
 √  [NAME] is XXX
 √  [NAME] is object
 √  [NAME] is array
+√  Body is empty
+√  Schema is valid
+
 ```
 For example, if do you have the following response (200):
 ```
