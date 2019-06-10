@@ -3,7 +3,7 @@
 Run tests:
 > driven-swagger-test ./swagger.yaml
 
-[Examples on test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
+[Examples in test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
 
 Vendor extension `x-pm-test` in Swagger 2.0 (These can be specified for any response, except `default`.)
 
