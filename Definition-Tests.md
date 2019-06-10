@@ -3,7 +3,7 @@
 Run tests:
 > driven-swagger-test ./swagger.yaml
 
-[Examples on test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
+[Examples in test folder](https://github.com/Finect/swagger-test/blob/master/test/definition-spec.js)
  
 ### Testing GET methods 
 ```
